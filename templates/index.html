@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Customer Churn Predictor</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Customer Churn Predictor</h1>
+
+    <!-- Tenure -->
+    <input
+        type="number"
+        id="tenure"
+        placeholder="Tenure Months"
+        min="0"
+        required
+    >
+
+    <!-- Monthly Charges -->
+    <input
+        type="number"
+        id="monthly"
+        placeholder="Monthly Charges"
+        min="0"
+        step="0.01"
+        required
+    >
+
+    <!-- Total Charges -->
+    <input
+        type="number"
+        id="total"
+        placeholder="Total Charges"
+        min="0"
+        step="0.01"
+        required
+    >
+
+    <!-- Contract -->
+    <select id="contract">
+        <option value="Month-to-month">Month-to-month</option>
+        <option value="One year">One year</option>
+        <option value="Two year">Two year</option>
+    </select>
+
+    <!-- Internet Service -->
+    <select id="internet">
+        <option value="DSL">DSL</option>
+        <option value="Fiber optic">Fiber optic</option>
+        <option value="No">No</option>
+    </select>
+
+    <!-- Payment Method -->
+    <select id="payment">
+        <option value="Electronic check">Electronic check</option>
+        <option value="Mailed check">Mailed check</option>
+        <option value="Bank transfer (automatic)">
+            Bank transfer (automatic)
+        </option>
+        <option value="Credit card (automatic)">
+            Credit card (automatic)
+        </option>
+    </select>
+
+    <button onclick="predictRisk()">
+        Predict Churn
+    </button>
+
+    <h2 id="result"></h2>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
+```
